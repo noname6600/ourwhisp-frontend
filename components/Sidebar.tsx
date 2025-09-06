@@ -44,12 +44,7 @@ export const Sidebar = ({ sessionUUID }: Props) => {
     return () => document.removeEventListener("mousedown", onDocClick);
   }, [setShowOptions]);
 
-  // Highlight overlay
 const renderHighlightBackground = (text: string) => {
-  // Match:
-  // - collection: luôn highlight
-  // - length: luôn highlight, optional value, value only highlighted if short|long
-  // - minview: luôn highlight, optional value, value only highlighted if number
   const regex = /\b(collection:|length:(?:\s*(?:short|long))?|minview:(?:\s*\d+)?)/gi;
 
   let lastIndex = 0;
@@ -70,7 +65,6 @@ const renderHighlightBackground = (text: string) => {
 
 
 
-  // Tokens
   const tokens = searchText.trim().split(/\s+/).filter(Boolean);
   const tokensLower = tokens.map((t) => t.toLowerCase());
   const hasCollection = tokensLower.some((t) => t.startsWith("collection:"));
@@ -126,7 +120,6 @@ const renderHighlightBackground = (text: string) => {
   return (
     <div className="chat-sidebar flex flex-col h-full border-l">
 
-      {/* Search box */}
       <div className="sidebar-search">
         <div className="search-wrapper" ref={dropdownRef}>
           <div className="highlight-overlay">{renderHighlightBackground(searchText)}</div>
@@ -144,6 +137,12 @@ const renderHighlightBackground = (text: string) => {
           >
             {searchText ? "×" : "🔍"}
           </span>
+
+
+
+
+
+
 
           {showOptions && (
             <div className="keyword-options">
@@ -182,7 +181,6 @@ const renderHighlightBackground = (text: string) => {
         </div>
       </div>
 
-      {/* Sidebar messages */}
       <div className="sidebar-window">
         {loadingSidebar ? (
           <p>Loading...</p>
@@ -204,7 +202,11 @@ const renderHighlightBackground = (text: string) => {
         )}
       </div>
 
-      {/* Pagination */}
+
+
+
+
+
       {totalPages > 1 && (
         <div className="pagination">
           {getVisiblePages(currentPage, totalPages).map(p =>
